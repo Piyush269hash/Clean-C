@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapbox vs Google Maps ETA Lab</title>
+  <meta name="description" content="Local test tool that compares Mapbox Directions ETA against manually read Google Maps ETAs for the same journey." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Clean C · Field Test</div>
+    <h1>Mapbox vs Google Maps ETA Lab</h1>
+    <p class="subtitle">Test real-world route estimates for the same journey.</p>
+  </header>
+
+  <main class="layout">
+    <div id="token-banner" class="banner banner-warn" role="status" hidden>
+      <strong>Mapbox token not configured.</strong>
+      <span>Add <code>MAPBOX_ACCESS_TOKEN</code> to <code>.env</code>, then restart the server. Address search and routing stay disabled until then.</span>
+    </div>
+
+    <section class="card" aria-labelledby="setup-title">
+      <div class="section-head">
+        <p class="eyebrow">01</p>
+        <div>
+          <h2 id="setup-title">Route Setup</h2>
+          <p class="section-note">Search a place or type coordinates for each end of the trip.</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <article class="location-card" data-role="origin">
+          <div class="location-head">
+            <h3>Origin</h3>
+            <p class="loc-selected" id="origin-selected">Not set</p>
+          </div>
+          <p class="loc-coords" id="origin-coords"></p>
+
+          <form class="search-row" id="origin-search-form" novalidate>
+            <label class="sr-only" for="origin-query">Search origin address</label>
+            <input id="origin-query" type="search" placeholder="e.g. Jaipur Railway Station" autocomplete="off" />
+            <button class="btn btn-secondary" type="submit">Search</button>
+          </form>
+          <p class="field-note" id="origin-search-note" aria-live="polite"></p>
+          <ul class="result-list" id="origin-results" hidden></ul>
+
+          <div class="coord-grid">
+            <div class="field">
+              <label for="origin-lat">Latitude</label>
+              <input id="origin-lat" inputmode="decimal" placeholder="26.9124" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="origin-lng">Longitude</label>
+              <input id="origin-lng" inputmode="decimal" placeholder="75.7873" autocomplete="off" />
+            </div>
+          </div>
+          <button class="btn btn-ghost" type="button" id="origin-apply">Use these coordinates</button>
+          <p class="field-error" id="origin-error" role="alert"></p>
+        </article>
+
+        <article class="location-card" data-role="destination">
+          <div class="location-head">
+            <h3>Destination</h3>
+            <p class="loc-selected" id="destination-selected">Not set</p>
+          </div>
+          <p class="loc-coords" id="destination-coords"></p>
+
+          <form class="search-row" id="destination-search-form" novalidate>
+            <label class="sr-only" for="destination-query">Search destination address</label>
+            <input id="destination-query" type="search" placeholder="e.g. Hawa Mahal" autocomplete="off" />
+            <button class="btn btn-secondary" type="submit">Search</button>
+          </form>
+          <p class="field-note" id="destination-search-note" aria-live="polite"></p>
+          <ul class="result-list" id="destination-results" hidden></ul>
+
+          <div class="coord-grid">
+            <div class="field">
+              <label for="destination-lat">Latitude</label>
+              <input id="destination-lat" inputmode="decimal" placeholder="26.9239" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="destination-lng">Longitude</label>
+              <input id="destination-lng" inputmode="decimal" placeholder="75.8267" autocomplete="off" />
+            </div>
+          </div>
+          <button class="btn btn-ghost" type="button" id="destination-apply">Use these coordinates</button>
+          <p class="field-error" id="destination-error" role="alert"></p>
+        </article>
+      </div>
+
+      <div class="profile-row">
+        <div class="field">
+          <label for="profile">Routing profile</label>
+          <select id="profile">
+            <option value="driving">Driving — standard (not traffic-aware)</option>
+            <option value="driving-traffic">Driving — traffic-aware</option>
+          </select>
+        </div>
+        <p class="field-note" id="profile-note"></p>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="route-btn" type="button" disabled>Get Mapbox route</button>
+        <span class="field-note" id="route-hint">Select an origin and a destination first.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="results-title">
+      <div class="section-head">
+        <p class="eyebrow">02</p>
+        <div>
+          <h2 id="results-title">Mapbox Results</h2>
+          <p class="section-note">Numbers below come straight from the Mapbox Directions response.</p>
+        </div>
+      </div>
+
+      <p class="route-status" id="route-status" aria-live="polite">No route requested yet.</p>
+
+      <div class="banner banner-error" id="route-error" role="alert" hidden>
+        <strong id="route-error-title">Request failed</strong>
+        <span id="route-error-message"></span>
+        <div class="banner-actions">
+          <button class="btn btn-secondary btn-small" id="retry-driving" type="button" hidden>Retry with standard driving</button>
+        </div>
+      </div>
+
+      <dl class="stat-grid" id="route-stats" hidden>
+        <div><dt>Distance</dt><dd id="stat-distance">—</dd></div>
+        <div><dt>Duration</dt><dd id="stat-duration">—</dd></div>
+        <div><dt>Profile</dt><dd id="stat-profile">—</dd></div>
+        <div><dt>Traffic data</dt><dd id="stat-traffic">—</dd></div>
+        <div><dt>Requested at</dt><dd id="stat-time">—</dd></div>
+        <div><dt>API status</dt><dd id="stat-http">—</dd></div>
+      </dl>
+      <p class="field-note" id="stat-geometry" hidden></p>
+
+      <div class="map-wrap">
+        <div id="map" class="map" hidden></div>
+        <p class="field-note" id="map-note">Map preview is optional and needs a public Mapbox token. Route results work without it.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="google-title">
+      <div class="section-head">
+        <p class="eyebrow">03</p>
+        <div>
+          <h2 id="google-title">Google Maps Comparison</h2>
+          <p class="section-note">Open Google Maps for the exact same coordinates, then type its numbers here. Nothing is read from Google automatically.</p>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="google-open" type="button" disabled>Open in Google Maps</button>
+        <span class="field-note">Opens in a new tab with travel mode set to driving.</span>
+      </div>
+      <code class="url-preview" id="google-url">Select origin and destination to build the link.</code>
+
+      <div class="grid two">
+        <div class="field">
+          <label for="google-eta">Google Maps ETA (minutes)</label>
+          <input id="google-eta" type="number" min="0" step="0.1" placeholder="e.g. 24" />
+        </div>
+        <div class="field">
+          <label for="google-distance">Google Maps distance (km, optional)</label>
+          <input id="google-distance" type="number" min="0" step="0.1" placeholder="e.g. 9.4" />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Mapbox profile</th>
+              <th scope="col">Mapbox distance</th>
+              <th scope="col">Mapbox duration</th>
+              <th scope="col">Google distance</th>
+              <th scope="col">Google ETA</th>
+              <th scope="col">ETA difference</th>
+              <th scope="col">Difference %</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-body">
+            <tr><td colspan="7" class="empty-cell">Request a Mapbox route and enter the Google Maps ETA to compare.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field-note">Difference = Mapbox ETA − Google ETA. Positive means Mapbox is longer, negative means Mapbox is shorter. This tool does not decide which provider is right.</p>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="save-test" type="button" disabled>Save test</button>
+        <span class="field-note" id="save-note" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="history-title">
+      <div class="section-head">
+        <p class="eyebrow">04</p>
+        <div>
+          <h2 id="history-title">Test History</h2>
+          <p class="section-note">Saved in this browser only (localStorage). Nothing is uploaded to a server.</p>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn btn-secondary" id="export-csv" type="button">Export CSV</button>
+        <button class="btn btn-danger-ghost" id="clear-history" type="button">Clear all</button>
+        <span class="field-note" id="history-count">0 saved tests</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Route</th>
+              <th scope="col">Profile</th>
+              <th scope="col">Mapbox ETA</th>
+              <th scope="col">Mapbox km</th>
+              <th scope="col">Google ETA</th>
+              <th scope="col">Google km</th>
+              <th scope="col">Δ ETA</th>
+              <th scope="col">Δ %</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="10" class="empty-cell">No saved tests yet. Request a route, enter the Google Maps values, then press Save test.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Local testing tool. Mapbox values come from the Directions API; Google Maps values are entered by hand.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --cc-forest: #174C3C;
+  --cc-fresh: #43A982;
+  --cc-mint: #E7F4ED;
+  --cc-warm-white: #FAFBF8;
+  --cc-charcoal: #202923;
+  --cc-grey: #849087;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cc-warm-white);
+  color: var(--cc-charcoal);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}

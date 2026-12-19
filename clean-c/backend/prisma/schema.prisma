@@ -1,0 +1,517 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  phone        String    @unique
+  email        String?   @unique
+  passwordHash String?
+  name         String
+  role         String    // ADMIN | CUSTOMER | DRIVER | WASHER
+  isActive     Boolean   @default(true)
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  customerProfile CustomerProfile?
+  employeeProfile EmployeeProfile?
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+}
+
+model CustomerProfile {
+  id                String   @id @default(cuid())
+  userId            String   @unique
+  preferredLanguage String   @default("en")
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user      User             @relation(fields: [userId], references: [id])
+  addresses Address[]
+  orders    Order[]
+  reviews   CustomerReview[]
+  complaints Complaint[]
+}
+
+model EmployeeProfile {
+  id                     String    @id @default(cuid())
+  userId                 String    @unique
+  employeeCode           String    @unique
+  roleType               String    // DRIVER | WASHER
+  status                 String    @default("OFFLINE") // AVAILABLE | BUSY | OFFLINE | ON_BREAK | UNAVAILABLE | EMERGENCY
+  currentLat             Float?
+  currentLng             Float?
+  lastLocationAt         DateTime?
+  locationSharingEnabled Boolean   @default(false)
+  vehicleInfo            String?
+  emergencyContact       String?
+  isActive               Boolean   @default(true)
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  user             User                   @relation(fields: [userId], references: [id])
+  driverPairs      DriverWasherPair[]     @relation("DriverPair")
+  washerPairs      DriverWasherPair[]     @relation("WasherPair")
+  attendances      EmployeeAttendance[]
+  availabilities   EmployeeAvailability[]
+  locationUpdates  GpsLocationUpdate[]
+  reportedIssues   EmployeeIssue[]
+}
+
+model ServiceArea {
+  id                   String   @id @default(cuid())
+  name                 String   @unique
+  pincodesJson         String   // JSON array of pincodes
+  boundaryGeoJson      String?  // Optional GeoJSON polygon
+  isEnabled            Boolean  @default(true)
+  isAdminExceptionOnly Boolean  @default(false)
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  addresses Address[]
+}
+
+model Address {
+  id            String    @id @default(cuid())
+  customerId    String
+  label         String    @default("Home")
+  line1         String
+  line2         String?
+  landmark      String?
+  areaName      String
+  pincode       String
+  city          String    @default("Jaipur")
+  state         String    @default("Rajasthan")
+  lat           Float?
+  lng           Float?
+  serviceAreaId String?
+  isDefault     Boolean   @default(false)
+  deletedAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  customer    CustomerProfile @relation(fields: [customerId], references: [id])
+  serviceArea ServiceArea?    @relation(fields: [serviceAreaId], references: [id])
+  orders      Order[]
+
+  @@index([customerId])
+}
+
+model DriverWasherPair {
+  id                   String    @id @default(cuid())
+  name                 String
+  driverId             String
+  washerId             String
+  serviceDate          String    // YYYY-MM-DD
+  isActive             Boolean   @default(true)
+  status               String    @default("AVAILABLE") // AVAILABLE | BUSY | OFFLINE | ON_BREAK | UNAVAILABLE | EMERGENCY
+  maxDailyCapacity     Int       @default(8)
+  currentLoad          Int       @default(0)
+  currentLat           Float?
+  currentLng           Float?
+  cooldownUntil        DateTime?
+  reservedUntil        DateTime?
+  reservedBySessionKey String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  driver          EmployeeProfile     @relation("DriverPair", fields: [driverId], references: [id])
+  washer          EmployeeProfile     @relation("WasherPair", fields: [washerId], references: [id])
+  orders          Order[]
+  assignments     OrderAssignment[]
+  locationUpdates GpsLocationUpdate[]
+  issues          EmployeeIssue[]
+
+  @@index([serviceDate, isActive])
+}
+
+model EmployeeAttendance {
+  id                 String    @id @default(cuid())
+  employeeId         String
+  date               String    // YYYY-MM-DD
+  status             String    @default("PRESENT") // PRESENT | ABSENT | HALF_DAY | ON_LEAVE
+  confirmedByAdminId String?
+  confirmedAt        DateTime?
+  checkInAt          DateTime?
+  checkOutAt         DateTime?
+  notes              String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  employee EmployeeProfile @relation(fields: [employeeId], references: [id])
+
+  @@unique([employeeId, date])
+}
+
+model EmployeeAvailability {
+  id                  String   @id @default(cuid())
+  employeeId          String
+  dayOfWeek           Int      // 0 (Sun) - 6 (Sat)
+  startTime           String   @default("10:00")
+  endTime             String   @default("18:00")
+  breakStart          String   @default("12:00")
+  breakEnd            String   @default("13:00")
+  isAvailable         Boolean  @default(true)
+  overriddenByAdminId String?
+  notes               String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  employee EmployeeProfile @relation(fields: [employeeId], references: [id])
+
+  @@unique([employeeId, dayOfWeek])
+}
+
+model GarmentCategory {
+  id               String   @id @default(cuid())
+  name             String   @unique
+  slug             String   @unique
+  ironPriceInr     Int
+  washPriceInr     Int
+  handWashPriceInr Int?
+  isExcluded       Boolean  @default(false)
+  isActive         Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  orderItems OrderItem[]
+}
+
+model PricingConfiguration {
+  id               String   @id @default(cuid())
+  key              String   @unique
+  valueJson        String
+  description      String?
+  updatedByAdminId String?
+  updatedAt        DateTime @updatedAt
+}
+
+model TimeSlot {
+  id          String   @id @default(cuid())
+  label       String   @unique
+  startTime   String   // HH:mm
+  endTime     String   // HH:mm
+  maxCapacity Int      @default(10)
+  isActive    Boolean  @default(true)
+  isBreak     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Order {
+  id                   String    @id @default(cuid())
+  orderNumber          String    @unique
+  idempotencyKey       String?   @unique
+  customerId           String
+  addressId            String
+  pairId               String?
+  serviceType          String    // ONLY_WASH | ONLY_IRON | WASH_IRON_COMBO | INSTANT_IRON
+  washingMethod        String    @default("NONE") // MACHINE | HAND | NONE
+  status               String    @default("PAYMENT_PENDING")
+  scheduledSlotId      String?
+  scheduledDate        String?   // YYYY-MM-DD
+  totalGarmentCount    Int
+  serviceSubtotalInr   Int
+  comboDiscountInr     Int       @default(0)
+  handWashSurchargeInr Int       @default(0)
+  bookingFeeInr        Int       @default(0)
+  extraGarmentsTotalInr Int      @default(0)
+  finalAmountInr       Int
+  etaMinutes           Int?
+  etaPromiseMet        Boolean?
+  reservationExpiresAt DateTime?
+  isCancelled          Boolean   @default(false)
+  cancelledBy          String?
+  cancelReason         String?
+  completedAt          DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  customer        CustomerProfile      @relation(fields: [customerId], references: [id])
+  address         Address              @relation(fields: [addressId], references: [id])
+  pair            DriverWasherPair?    @relation(fields: [pairId], references: [id])
+  scheduledSlot   TimeSlot?            @relation(fields: [scheduledSlotId], references: [id])
+  items           OrderItem[]
+  revisions       OrderRevision[]
+  assignments     OrderAssignment[]
+  statusHistory   OrderStatusHistory[]
+  otpRecords      OtpRecord[]
+  payments        Payment[]
+  refunds         Refund[]
+  reviews         CustomerReview[]
+  complaints      Complaint[]
+  employeeIssues  EmployeeIssue[]
+  locationUpdates GpsLocationUpdate[]
+
+  @@index([customerId, createdAt])
+  @@index([status])
+  @@index([pairId])
+}
+
+model OrderItem {
+  id                    String   @id @default(cuid())
+  orderId               String
+  garmentCategoryId     String
+  garmentNameSnapshot   String
+  quantity              Int
+  unitWashPriceInr      Int      @default(0)
+  unitIronPriceInr      Int      @default(0)
+  unitHandWashPriceInr  Int      @default(0)
+  lineTotalInr          Int
+  verifiedQuantity      Int?
+  discrepancyNotes      String?
+  createdAt             DateTime @default(now())
+
+  order           Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  garmentCategory GarmentCategory @relation(fields: [garmentCategoryId], references: [id])
+
+  @@index([orderId])
+}
+
+model OrderRevision {
+  id                    String   @id @default(cuid())
+  orderId               String
+  requestedByEmployeeId String?
+  approvedByAdminId     String?
+  customerApproved      Boolean  @default(false)
+  status                String   @default("PENDING_ADMIN") // PENDING_ADMIN | PENDING_CUSTOMER | APPROVED | REJECTED | PAID
+  itemsJson             String
+  additionalAmountInr   Int
+  notes                 String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  order    Order     @relation(fields: [orderId], references: [id])
+  payments Payment[]
+}
+
+model OrderAssignment {
+  id                String    @id @default(cuid())
+  orderId           String
+  pairId            String
+  assignedByAdminId String?
+  isAutoAssigned    Boolean   @default(false)
+  isActive          Boolean   @default(true)
+  unassignedReason  String?
+  assignedAt        DateTime  @default(now())
+  unassignedAt      DateTime?
+
+  order Order            @relation(fields: [orderId], references: [id])
+  pair  DriverWasherPair @relation(fields: [pairId], references: [id])
+
+  @@index([orderId, isActive])
+}
+
+model OrderStatusHistory {
+  id              String   @id @default(cuid())
+  orderId         String
+  fromStatus      String?
+  toStatus        String
+  changedByUserId String?
+  changedByRole   String?
+  reason          String?
+  metadataJson    String?
+  createdAt       DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId, createdAt])
+}
+
+model OtpRecord {
+  id               String    @id @default(cuid())
+  purpose          String    // LOGIN | ORDER_ARRIVAL
+  phone            String?
+  orderId          String?
+  codeHash         String
+  attempts         Int       @default(0)
+  maxAttempts      Int       @default(5)
+  expiresAt        DateTime
+  verifiedAt       DateTime?
+  verifiedByUserId String?
+  isUsed           Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+
+  order Order? @relation(fields: [orderId], references: [id])
+
+  @@index([phone, purpose])
+  @@index([orderId, purpose])
+}
+
+model Payment {
+  id                String   @id @default(cuid())
+  orderId           String
+  revisionId        String?
+  provider          String   // RAZORPAY | DEV_MOCK
+  providerOrderId   String?
+  providerPaymentId String?
+  idempotencyKey    String?  @unique
+  amountInr         Int
+  currency          String   @default("INR")
+  status            String   @default("CREATED") // CREATED | AUTHORIZED | CAPTURED | FAILED | REFUNDED
+  isMock            Boolean  @default(false)
+  signatureVerified Boolean  @default(false)
+  rawPayloadJson    String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  order    Order          @relation(fields: [orderId], references: [id])
+  revision OrderRevision? @relation(fields: [revisionId], references: [id])
+  refunds  Refund[]
+
+  @@index([orderId])
+  @@index([providerOrderId])
+}
+
+model Refund {
+  id                String   @id @default(cuid())
+  orderId           String
+  paymentId         String
+  initiatedByUserId String?
+  approvedByAdminId String?
+  amountInr         Int
+  reason            String
+  category          String   // CANCELLATION | WASH_DAMAGE | IRON_DAMAGE | POOR_QUALITY | LOST_CLOTHES | ADMIN_OVERRIDE
+  status            String   @default("REQUESTED") // REQUESTED | PENDING | APPROVED | PROCESSED | FAILED | REJECTED
+  providerRefundId  String?
+  notes             String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  payment Payment @relation(fields: [paymentId], references: [id])
+
+  @@index([orderId])
+}
+
+model CustomerReview {
+  id           String   @id @default(cuid())
+  orderId      String   @unique
+  customerId   String
+  rating       Int
+  comment      String?
+  washerRating Int?
+  driverRating Int?
+  createdAt    DateTime @default(now())
+
+  order    Order           @relation(fields: [orderId], references: [id])
+  customer CustomerProfile @relation(fields: [customerId], references: [id])
+}
+
+model Complaint {
+  id                String    @id @default(cuid())
+  orderId           String
+  customerId        String
+  category          String    // WASH_DAMAGE | IRON_DAMAGE | POOR_QUALITY | LOST_CLOTHES | BEHAVIOR | DELAY | OTHER
+  description       String
+  photoEvidenceUrl  String?
+  status            String    @default("OPEN") // OPEN | INVESTIGATING | RESOLVED | REJECTED
+  adminDecision     String?
+  resolutionNotes   String?
+  resolvedByAdminId String?
+  resolvedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  order    Order           @relation(fields: [orderId], references: [id])
+  customer CustomerProfile @relation(fields: [customerId], references: [id])
+
+  @@index([orderId])
+}
+
+model EmployeeIssue {
+  id                String    @id @default(cuid())
+  orderId           String?
+  employeeId        String
+  pairId            String?
+  type              String    // ISSUE | EMERGENCY | CUSTOMER_UNAVAILABLE | DISCREPANCY
+  description       String
+  photoEvidenceUrl  String?
+  callAttempts      Int?
+  waitedMinutes     Int?
+  status            String    @default("OPEN") // OPEN | ACKNOWLEDGED | RESOLVED
+  resolvedByAdminId String?
+  resolutionNotes   String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  order    Order?            @relation(fields: [orderId], references: [id])
+  employee EmployeeProfile   @relation(fields: [employeeId], references: [id])
+  pair     DriverWasherPair? @relation(fields: [pairId], references: [id])
+}
+
+model GpsLocationUpdate {
+  id             String   @id @default(cuid())
+  employeeId     String
+  pairId         String?
+  orderId        String?
+  lat            Float
+  lng            Float
+  accuracyMeters Float?
+  isOnDuty       Boolean  @default(true)
+  recordedAt     DateTime @default(now())
+
+  employee EmployeeProfile   @relation(fields: [employeeId], references: [id])
+  pair     DriverWasherPair? @relation(fields: [pairId], references: [id])
+  order    Order?            @relation(fields: [orderId], references: [id])
+
+  @@index([employeeId, recordedAt])
+  @@index([orderId, recordedAt])
+}
+
+model Notification {
+  id             String   @id @default(cuid())
+  userId         String
+  channel        String   @default("IN_APP") // IN_APP | SMS | EMAIL | WHATSAPP
+  title          String
+  message        String
+  type           String
+  relatedOrderId String?
+  isRead         Boolean  @default(false)
+  deliveryStatus String   @default("SENT")
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+}
+
+model AdminConfiguration {
+  id               String   @id @default(cuid())
+  key              String   @unique
+  valueJson        String
+  description      String?
+  updatedByAdminId String?
+  updatedAt        DateTime @updatedAt
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  actorUserId   String?
+  actorRole     String?
+  action        String
+  entityType    String
+  entityId      String
+  fieldChanged  String?
+  previousValue String?
+  newValue      String?
+  reason        String?
+  ipAddress     String?
+  createdAt     DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
