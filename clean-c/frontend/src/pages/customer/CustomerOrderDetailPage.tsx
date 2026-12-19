@@ -129,8 +129,8 @@ export function CustomerOrderDetailPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-heading text-xl font-bold text-[#174C3C]">{order.orderNumber}</h1>
-            <p className="text-xs text-[#849087]">
+            <h1 className="font-heading text-xl font-bold text-[#082B65]">{order.orderNumber}</h1>
+            <p className="text-xs text-[#6F809C]">
               {order.serviceType.replaceAll('_', ' ')} • {order.address.areaName} ({order.address.pincode})
             </p>
           </div>
@@ -146,11 +146,11 @@ export function CustomerOrderDetailPage() {
             {timeline.map((step) => (
               <div key={step.key} className="flex items-center gap-3 text-sm">
                 {step.completed ? (
-                  <CheckCircle2 className="h-5 w-5 text-[#43A982] shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-[#0878E8] shrink-0" />
                 ) : (
-                  <Circle className="h-5 w-5 text-[#849087]/40 shrink-0" />
+                  <Circle className="h-5 w-5 text-[#6F809C]/40 shrink-0" />
                 )}
-                <span className={step.completed ? 'font-medium text-[#202923]' : 'text-[#849087]'}>
+                <span className={step.completed ? 'font-medium text-[#12223D]' : 'text-[#6F809C]'}>
                   {step.label}
                 </span>
               </div>
@@ -162,15 +162,15 @@ export function CustomerOrderDetailPage() {
           <Card className="space-y-1.5 text-sm">
             <h2 className="font-heading font-semibold text-base">Assigned Team</h2>
             <p>Pair: <span className="font-medium">{order.pair.name}</span></p>
-            <p className="text-[#849087]">Driver Bhaiya: {order.pair.driver.user.name} ({order.pair.driver.user.phone})</p>
-            <p className="text-[#849087]">Washer Aunty: {order.pair.washer.user.name} ({order.pair.washer.user.phone})</p>
+            <p className="text-[#6F809C]">Driver Bhaiya: {order.pair.driver.user.name} ({order.pair.driver.user.phone})</p>
+            <p className="text-[#6F809C]">Washer Aunty: {order.pair.washer.user.name} ({order.pair.washer.user.phone})</p>
           </Card>
         )}
 
         {order.revisions.filter((r) => r.status === 'PENDING_CUSTOMER').map((rev) => (
           <Card key={rev.id} className="border-amber-300 bg-amber-50/50 space-y-2">
             <p className="font-semibold text-sm">Extra Clothes Approval Requested (₹{rev.additionalAmountInr})</p>
-            {rev.notes && <p className="text-xs text-[#849087]">{rev.notes}</p>}
+            {rev.notes && <p className="text-xs text-[#6F809C]">{rev.notes}</p>}
             <div className="flex gap-2">
               <Button size="sm" onClick={() => handleRevisionRespond(rev.id, true)}>Approve</Button>
               <Button size="sm" variant="outline" onClick={() => handleRevisionRespond(rev.id, false)}>Decline</Button>
@@ -180,7 +180,7 @@ export function CustomerOrderDetailPage() {
 
         <Card className="space-y-3">
           <h2 className="font-heading font-semibold text-base">Garments & Bill</h2>
-          <div className="divide-y divide-[#202923]/8 text-sm">
+          <div className="divide-y divide-[#12223D]/8 text-sm">
             {order.items.map((item) => (
               <div key={item.id} className="py-2 flex justify-between">
                 <span>{item.garmentNameSnapshot} × {item.quantity}</span>
@@ -188,18 +188,18 @@ export function CustomerOrderDetailPage() {
               </div>
             ))}
           </div>
-          <div className="border-t border-[#202923]/10 pt-2 text-sm space-y-1">
+          <div className="border-t border-[#12223D]/10 pt-2 text-sm space-y-1">
             {order.comboDiscountInr > 0 && (
-              <div className="flex justify-between text-[#43A982]">
+              <div className="flex justify-between text-[#0878E8]">
                 <span>Combo Discount</span>
                 <span>-₹{order.comboDiscountInr}</span>
               </div>
             )}
             <div className="flex justify-between">
-              <span className="text-[#849087]">Booking Fee</span>
+              <span className="text-[#6F809C]">Booking Fee</span>
               <span>₹{order.bookingFeeInr}</span>
             </div>
-            <div className="flex justify-between font-bold text-[#174C3C]">
+            <div className="flex justify-between font-bold text-[#082B65]">
               <span>Total Paid</span>
               <span>₹{order.finalAmountInr}</span>
             </div>
@@ -225,7 +225,7 @@ export function CustomerOrderDetailPage() {
                     type="button"
                     onClick={() => setRating(n)}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium cursor-pointer ${
-                      rating === n ? 'bg-[#174C3C] text-white' : 'bg-[#E7F4ED] text-[#174C3C]'
+                      rating === n ? 'bg-[#082B65] text-white' : 'bg-[#EAF4FF] text-[#082B65]'
                     }`}
                   >
                     {n} ★
@@ -251,7 +251,7 @@ export function CustomerOrderDetailPage() {
             <select
               value={complaintCat}
               onChange={(e) => setComplaintCat(e.target.value)}
-              className="w-full rounded-xl border border-[#202923]/15 px-3 py-2 text-sm bg-white"
+              className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2 text-sm bg-white"
             >
               <option value="WASH_DAMAGE">Washing Damage (50% wash compensation)</option>
               <option value="IRON_DAMAGE">Ironing Damage (50% iron compensation)</option>

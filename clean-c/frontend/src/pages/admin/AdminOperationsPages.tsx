@@ -40,7 +40,7 @@ export function AdminEmployeesPage() {
   return (
     <AdminLayout>
       <div className="space-y-5">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">Employee Management</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">Employee Management</h1>
         {msg && <AlertBanner tone="success" message={msg} />}
 
         <Card>
@@ -54,7 +54,7 @@ export function AdminEmployeesPage() {
               <select
                 value={form.roleType}
                 onChange={(e) => setForm({ ...form, roleType: e.target.value })}
-                className="w-full rounded-xl border border-[#202923]/15 px-3 py-2.5 text-sm"
+                className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2.5 text-sm"
               >
                 <option value="DRIVER">Driver Bhaiya</option>
                 <option value="WASHER">Washer Aunty</option>
@@ -68,7 +68,7 @@ export function AdminEmployeesPage() {
 
         <Card className="overflow-x-auto p-0">
           <table className="w-full text-sm text-left">
-            <thead className="bg-[#FAFBF8] border-b border-[#202923]/10 text-xs text-[#849087]">
+            <thead className="bg-[#F7FAFE] border-b border-[#12223D]/10 text-xs text-[#6F809C]">
               <tr>
                 <th className="p-3.5">Code</th>
                 <th className="p-3.5">Name</th>
@@ -77,18 +77,18 @@ export function AdminEmployeesPage() {
                 <th className="p-3.5">Controls</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#202923]/8">
+            <tbody className="divide-y divide-[#12223D]/8">
               {employees.map((e) => (
                 <tr key={e.id}>
                   <td className="p-3.5 font-medium">{e.employeeCode}</td>
-                  <td className="p-3.5">{e.user.name}<br /><span className="text-xs text-[#849087]">{e.user.phone}</span></td>
+                  <td className="p-3.5">{e.user.name}<br /><span className="text-xs text-[#6F809C]">{e.user.phone}</span></td>
                   <td className="p-3.5">{e.roleType}</td>
                   <td className="p-3.5"><Badge tone={e.status === 'AVAILABLE' ? 'green' : 'amber'}>{e.status}</Badge></td>
                   <td className="p-3.5">
                     <select
                       value={e.status}
                       onChange={(ev) => toggleStatus(e.id, ev.target.value)}
-                      className="rounded-lg border border-[#202923]/15 px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#12223D]/15 px-2 py-1 text-xs"
                     >
                       {['AVAILABLE', 'BUSY', 'ON_BREAK', 'UNAVAILABLE', 'OFFLINE', 'EMERGENCY'].map((s) => (
                         <option key={s} value={s}>{s}</option>
@@ -151,14 +151,14 @@ export function AdminPairsPage() {
   return (
     <AdminLayout>
       <div className="space-y-5">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">Daily Driver-Washer Pairs</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">Daily Driver-Washer Pairs</h1>
         {err && <AlertBanner tone="error" message={err} />}
         <Card>
           <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <Input label="Pair Name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Pair Beta" required />
             <div className="space-y-1.5">
               <label className="block text-sm font-medium">Driver Bhaiya</label>
-              <select value={driverId} onChange={(e) => setDriverId(e.target.value)} className="w-full rounded-xl border border-[#202923]/15 px-3 py-2.5 text-sm" required>
+              <select value={driverId} onChange={(e) => setDriverId(e.target.value)} className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2.5 text-sm" required>
                 <option value="">Select Driver</option>
                 {employees.filter((e) => e.roleType === 'DRIVER').map((d) => (
                   <option key={d.id} value={d.id}>{d.user.name}</option>
@@ -167,7 +167,7 @@ export function AdminPairsPage() {
             </div>
             <div className="space-y-1.5">
               <label className="block text-sm font-medium">Washer Aunty</label>
-              <select value={washerId} onChange={(e) => setWasherId(e.target.value)} className="w-full rounded-xl border border-[#202923]/15 px-3 py-2.5 text-sm" required>
+              <select value={washerId} onChange={(e) => setWasherId(e.target.value)} className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2.5 text-sm" required>
                 <option value="">Select Washer</option>
                 {employees.filter((e) => e.roleType === 'WASHER').map((w) => (
                   <option key={w.id} value={w.id}>{w.user.name}</option>
@@ -182,12 +182,12 @@ export function AdminPairsPage() {
           {pairs.map((p) => (
             <Card key={p.id} className="space-y-1.5 text-sm">
               <div className="flex justify-between">
-                <span className="font-semibold text-[#174C3C]">{p.name}</span>
+                <span className="font-semibold text-[#082B65]">{p.name}</span>
                 <Badge tone="mint">{p.status}</Badge>
               </div>
               <p>Driver: {p.driver.user.name}</p>
               <p>Washer: {p.washer.user.name}</p>
-              <p className="text-xs text-[#849087]">Workload: {p.currentLoad} / {p.maxDailyCapacity}</p>
+              <p className="text-xs text-[#6F809C]">Workload: {p.currentLoad} / {p.maxDailyCapacity}</p>
             </Card>
           ))}
         </div>
@@ -212,7 +212,7 @@ export function AdminMapPage() {
   return (
     <AdminLayout>
       <div className="space-y-5">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">Live Operations Map</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">Live Operations Map</h1>
         {!data.mapsStatus.configured && (
           <AlertBanner tone="warning" title="Maps Not Configured" message={data.mapsStatus.message} />
         )}
@@ -220,16 +220,16 @@ export function AdminMapPage() {
           <Card className="space-y-2">
             <h2 className="font-heading font-semibold text-base">Active Pair Coordinates</h2>
             {data.pairs.map((p) => (
-              <div key={p.id} className="text-sm flex justify-between border-b border-[#202923]/6 py-1.5">
+              <div key={p.id} className="text-sm flex justify-between border-b border-[#12223D]/6 py-1.5">
                 <span>{p.name}</span>
-                <span className="text-xs text-[#849087]">{p.currentLat ?? '—'}, {p.currentLng ?? '—'}</span>
+                <span className="text-xs text-[#6F809C]">{p.currentLat ?? '—'}, {p.currentLng ?? '—'}</span>
               </div>
             ))}
           </Card>
           <Card className="space-y-2">
             <h2 className="font-heading font-semibold text-base">Active Orders</h2>
             {data.activeOrders.map((o) => (
-              <div key={o.id} className="text-sm flex justify-between border-b border-[#202923]/6 py-1.5">
+              <div key={o.id} className="text-sm flex justify-between border-b border-[#12223D]/6 py-1.5">
                 <span>{o.orderNumber} ({o.address.areaName})</span>
                 <Badge tone="mint">{o.status}</Badge>
               </div>
@@ -381,7 +381,7 @@ export function AdminPricingPage() {
     <AdminLayout>
       <div className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-heading text-xl font-bold text-[#174C3C]">Pricing Configuration</h1>
+          <h1 className="font-heading text-xl font-bold text-[#082B65]">Pricing Configuration</h1>
           <Button
             size="sm"
             variant={config?.handWashEnabled ? 'secondary' : 'outline'}
@@ -410,7 +410,7 @@ export function AdminPricingPage() {
 
         <Card className="overflow-x-auto p-0">
           <table className="w-full text-sm text-left">
-            <thead className="bg-[#FAFBF8] border-b border-[#202923]/10 text-xs text-[#849087]">
+            <thead className="bg-[#F7FAFE] border-b border-[#12223D]/10 text-xs text-[#6F809C]">
               <tr>
                 <th className="p-3.5">Garment</th>
                 <th className="p-3.5">Iron (₹)</th>
@@ -420,7 +420,7 @@ export function AdminPricingPage() {
                 <th className="p-3.5" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#202923]/8">
+            <tbody className="divide-y divide-[#12223D]/8">
               {garments.map((g) => {
                 const draft = drafts[g.id] ?? toDraft(g);
                 const disabled = g.isExcluded;
@@ -436,7 +436,7 @@ export function AdminPricingPage() {
                         value={draft.iron}
                         disabled={disabled}
                         onChange={(e) => updateDraft(g.id, 'iron', e.target.value)}
-                        className="w-24 rounded-lg border border-[#202923]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#849087]"
+                        className="w-24 rounded-lg border border-[#12223D]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#6F809C]"
                       />
                     </td>
                     <td className="p-3.5">
@@ -448,7 +448,7 @@ export function AdminPricingPage() {
                         value={draft.wash}
                         disabled={disabled}
                         onChange={(e) => updateDraft(g.id, 'wash', e.target.value)}
-                        className="w-24 rounded-lg border border-[#202923]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#849087]"
+                        className="w-24 rounded-lg border border-[#12223D]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#6F809C]"
                       />
                     </td>
                     <td className="p-3.5">
@@ -461,7 +461,7 @@ export function AdminPricingPage() {
                         value={draft.handWash}
                         disabled={disabled}
                         onChange={(e) => updateDraft(g.id, 'handWash', e.target.value)}
-                        className="w-24 rounded-lg border border-[#202923]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#849087]"
+                        className="w-24 rounded-lg border border-[#12223D]/15 px-2 py-1.5 text-sm disabled:bg-stone-50 disabled:text-[#6F809C]"
                       />
                     </td>
                     <td className="p-3.5">
@@ -488,7 +488,7 @@ export function AdminPricingPage() {
         <Card className="space-y-3">
           <div>
             <h2 className="font-heading font-semibold text-base">Rules applied by the backend</h2>
-            <p className="text-xs text-[#849087]">
+            <p className="text-xs text-[#6F809C]">
               These values are read from the live configuration. Only garment prices and the hand-wash switch are
               editable on this page; anything marked pending needs an owner decision before it is enforced.
             </p>
@@ -497,40 +497,40 @@ export function AdminPricingPage() {
           {config ? (
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-[#849087]">Booking fee by ETA</dt>
-                <dd className="text-[#202923]">
+                <dt className="text-xs text-[#6F809C]">Booking fee by ETA</dt>
+                <dd className="text-[#12223D]">
                   {config.bookingFeeTiers.map((t) => `≤${t.maxMinutes} min ₹${t.feeInr}`).join(' · ')}
                   {' · '}&gt;30 min {config.etaAbove30FeeInr === null ? 'not configured (₹0)' : `₹${config.etaAbove30FeeInr}`}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#849087]">Booking fee waiver</dt>
-                <dd className="text-[#202923]">Waived above {config.bookingFeeWaiveThreshold} garments</dd>
+                <dt className="text-xs text-[#6F809C]">Booking fee waiver</dt>
+                <dd className="text-[#12223D]">Waived above {config.bookingFeeWaiveThreshold} garments</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#849087]">Hand wash</dt>
-                <dd className="text-[#202923]">
+                <dt className="text-xs text-[#6F809C]">Hand wash</dt>
+                <dd className="text-[#12223D]">
                   {config.handWashEnabled ? 'Enabled and bookable' : 'Disabled'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#849087]">Distance surcharge</dt>
-                <dd className="text-[#202923]">
+                <dt className="text-xs text-[#6F809C]">Distance surcharge</dt>
+                <dd className="text-[#12223D]">
                   {config.distanceSurchargePerKm === null
                     ? 'Not configured — no distance surcharge is applied'
                     : `₹${config.distanceSurchargePerKm}/km`}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#849087]">Complaint / refund windows</dt>
-                <dd className="text-[#202923]">
+                <dt className="text-xs text-[#6F809C]">Complaint / refund windows</dt>
+                <dd className="text-[#12223D]">
                   {config.complaintWindowHours}h complaint · {config.refundWindowHours}h refund ·{' '}
                   {policyWindow === 'PENDING_OWNER_APPROVAL' ? 'reconciliation pending owner approval' : policyWindow}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#849087]">Lost-clothes compensation</dt>
-                <dd className="text-[#202923]">
+                <dt className="text-xs text-[#6F809C]">Lost-clothes compensation</dt>
+                <dd className="text-[#12223D]">
                   {config.lostClothesCompensationPolicy === 'ADMIN_REVIEW'
                     ? 'Admin review only — no automatic payout'
                     : config.lostClothesCompensationPolicy}
@@ -541,9 +541,9 @@ export function AdminPricingPage() {
             <Spinner label="Loading rules..." />
           )}
 
-          <p className="text-xs text-[#849087]">
+          <p className="text-xs text-[#6F809C]">
             {unresolvedCount} business rule{unresolvedCount === 1 ? '' : 's'} remain unapproved. They are listed in{' '}
-            <span className="font-medium text-[#174C3C]">DEPLOYMENT.md §4</span>, not guessed here.
+            <span className="font-medium text-[#082B65]">DEPLOYMENT.md §4</span>, not guessed here.
           </p>
         </Card>
       </div>
@@ -573,11 +573,11 @@ export function AdminGenericListPage({
   return (
     <AdminLayout>
       <div className="space-y-4">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">{title}</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">{title}</h1>
         {loading ? (
           <Spinner />
         ) : items.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">No records found.</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">No records found.</p></Card>
         ) : (
           <div className="space-y-2.5">
             {items.map((item, idx) => (

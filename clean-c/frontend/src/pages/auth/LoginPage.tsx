@@ -119,20 +119,20 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFBF8] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F7FAFE] flex items-center justify-center p-4">
       <div className="w-full max-w-md space-y-5">
         <div className="text-center space-y-2">
-          <div className="h-13 w-13 rounded-2xl bg-[#174C3C] text-white flex items-center justify-center mx-auto shadow-sm">
+          <div className="h-13 w-13 rounded-2xl bg-[#082B65] text-white flex items-center justify-center mx-auto shadow-sm">
             <Sparkles className="h-6 w-6" />
           </div>
-          <h1 className="font-heading text-2xl font-bold text-[#174C3C]">Clean C</h1>
-          <p className="text-sm text-[#849087]">Doorstep Laundry & Ironing • Jaipur</p>
+          <h1 className="font-heading text-2xl font-bold text-[#082B65]">Clean C</h1>
+          <p className="text-sm text-[#6F809C]">Doorstep Laundry & Ironing • Jaipur</p>
         </div>
 
         {/* 1-Tap Quick Demo Access */}
-        <Card className="p-4 bg-[#E7F4ED]/60 border-[#43A982]/25 space-y-2.5">
-          <p className="text-xs font-semibold text-[#174C3C] flex items-center gap-1.5">
-            <Zap className="h-3.5 w-3.5 text-[#43A982]" /> 1-Tap Demo Access (Dev Mode)
+        <Card className="p-4 bg-[#EAF4FF]/60 border-[#0878E8]/25 space-y-2.5">
+          <p className="text-xs font-semibold text-[#082B65] flex items-center gap-1.5">
+            <Zap className="h-3.5 w-3.5 text-[#0878E8]" /> 1-Tap Demo Access (Dev Mode)
           </p>
           <div className="grid grid-cols-2 gap-2">
             <Button size="sm" variant="primary" disabled={loading} onClick={() => quickDemoLogin('CUSTOMER')}>
@@ -150,7 +150,7 @@ export function LoginPage() {
           </div>
         </Card>
 
-        <div className="grid grid-cols-2 gap-2 bg-[#E7F4ED] p-1 rounded-xl">
+        <div className="grid grid-cols-2 gap-2 bg-[#EAF4FF] p-1 rounded-xl">
           <button
             type="button"
             onClick={() => {
@@ -158,7 +158,7 @@ export function LoginPage() {
               setError(null);
             }}
             className={`py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-              mode === 'CUSTOMER' ? 'bg-white text-[#174C3C] shadow-xs' : 'text-[#174C3C]/70 hover:text-[#174C3C]'
+              mode === 'CUSTOMER' ? 'bg-white text-[#082B65] shadow-xs' : 'text-[#082B65]/70 hover:text-[#082B65]'
             }`}
           >
             Customer (OTP)
@@ -170,7 +170,7 @@ export function LoginPage() {
               setError(null);
             }}
             className={`py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-              mode === 'STAFF' ? 'bg-white text-[#174C3C] shadow-xs' : 'text-[#174C3C]/70 hover:text-[#174C3C]'
+              mode === 'STAFF' ? 'bg-white text-[#082B65] shadow-xs' : 'text-[#082B65]/70 hover:text-[#082B65]'
             }`}
           >
             Staff & Admin

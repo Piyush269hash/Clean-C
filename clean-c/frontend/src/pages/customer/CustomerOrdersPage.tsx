@@ -29,7 +29,7 @@ export function CustomerOrdersPage() {
     <CustomerLayout>
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h1 className="font-heading text-xl font-bold text-[#174C3C]">My Orders</h1>
+          <h1 className="font-heading text-xl font-bold text-[#082B65]">My Orders</h1>
           <Link to="/book">
             <Button size="sm">New Booking</Button>
           </Link>
@@ -51,12 +51,12 @@ export function CustomerOrdersPage() {
           <div className="space-y-3">
             {orders.map((o) => (
               <Link key={o.id} to={`/orders/${o.id}`} className="block">
-                <Card className="hover:border-[#43A982] transition-colors flex items-center justify-between gap-3">
+                <Card className="hover:border-[#0878E8] transition-colors flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-semibold text-sm text-[#202923]">
+                    <p className="font-semibold text-sm text-[#12223D]">
                       {o.orderNumber} • {o.serviceType.replaceAll('_', ' ')}
                     </p>
-                    <p className="text-xs text-[#849087] mt-0.5">
+                    <p className="text-xs text-[#6F809C] mt-0.5">
                       {o.totalGarmentCount} clothes • {o.address?.areaName} •{' '}
                       {new Date(o.createdAt).toLocaleDateString()}
                     </p>
@@ -65,7 +65,7 @@ export function CustomerOrdersPage() {
                     <Badge tone={o.status === 'COMPLETED' ? 'green' : o.status === 'CANCELLED' ? 'red' : 'mint'}>
                       {o.status}
                     </Badge>
-                    <p className="text-sm font-bold text-[#174C3C]">₹{o.finalAmountInr}</p>
+                    <p className="text-sm font-bold text-[#082B65]">₹{o.finalAmountInr}</p>
                   </div>
                 </Card>
               </Link>

@@ -44,10 +44,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-[#FAFBF8] flex">
-      <aside className="w-64 bg-[#174C3C] text-white hidden lg:flex flex-col shrink-0">
+    <div className="min-h-screen bg-[#F7FAFE] flex">
+      <aside className="w-64 bg-[#082B65] text-white hidden lg:flex flex-col shrink-0">
         <div className="p-5 border-b border-white/10 flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-[#43A982] flex items-center justify-center">
+          <div className="h-9 w-9 rounded-xl bg-[#0878E8] flex items-center justify-center">
             <Sparkles className="h-5 w-5 text-white" />
           </div>
           <div>
@@ -65,7 +65,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 key={item.to}
                 to={item.to}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-                  active ? 'bg-[#43A982] text-white' : 'text-white/80 hover:bg-white/10'
+                  active ? 'bg-[#0878E8] text-white' : 'text-white/80 hover:bg-white/10'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -90,7 +90,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="lg:hidden bg-[#174C3C] text-white px-4 py-3 flex items-center justify-between">
+        <header className="lg:hidden bg-[#082B65] text-white px-4 py-3 flex items-center justify-between">
           <span className="font-heading font-bold">Clean C Admin</span>
           <button
             onClick={async () => {

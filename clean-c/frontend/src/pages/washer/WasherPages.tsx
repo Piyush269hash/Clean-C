@@ -116,35 +116,35 @@ export function WasherDashboardPage() {
 
         <div className="grid grid-cols-3 gap-2.5">
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">कुल ऑर्डर</p>
-            <p className="font-heading text-xl font-bold text-[#174C3C]">{data.orders.length}</p>
+            <p className="text-[11px] text-[#6F809C]">कुल ऑर्डर</p>
+            <p className="font-heading text-xl font-bold text-[#082B65]">{data.orders.length}</p>
           </Card>
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">बाकी</p>
+            <p className="text-[11px] text-[#6F809C]">बाकी</p>
             <p className="font-heading text-xl font-bold text-amber-600">{data.orders.length - completedCount}</p>
           </Card>
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">पूरे हुए</p>
-            <p className="font-heading text-xl font-bold text-[#43A982]">{completedCount}</p>
+            <p className="text-[11px] text-[#6F809C]">पूरे हुए</p>
+            <p className="font-heading text-xl font-bold text-[#0878E8]">{completedCount}</p>
           </Card>
         </div>
 
-        <Card className="space-y-1.5 bg-[#E7F4ED]/60 border-[#43A982]/25">
+        <Card className="space-y-1.5 bg-[#EAF4FF]/60 border-[#0878E8]/25">
           <div className="flex justify-between items-center">
-            <span className="text-sm font-bold text-[#174C3C]">आपकी स्थिति</span>
+            <span className="text-sm font-bold text-[#082B65]">आपकी स्थिति</span>
             <Badge tone={data.employee.status === 'AVAILABLE' ? 'green' : 'amber'}>{data.employee.status}</Badge>
           </div>
           {data.pair && (
-            <p className="text-xs text-[#202923]">
+            <p className="text-xs text-[#12223D]">
               जोड़ी: <strong>{data.pair.name}</strong> • ड्राइवर भैया: <strong>{data.pair.driver.user.name}</strong>
             </p>
           )}
         </Card>
 
-        <h2 className="font-heading font-bold text-base text-[#174C3C]">आज के ऑर्डर</h2>
+        <h2 className="font-heading font-bold text-base text-[#082B65]">आज के ऑर्डर</h2>
 
         {data.orders.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">आज कोई ऑर्डर असाइन नहीं है।</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">आज कोई ऑर्डर असाइन नहीं है।</p></Card>
         ) : (
           data.orders.map((o) => {
             const stepNum =
@@ -163,8 +163,8 @@ export function WasherDashboardPage() {
               <Card key={o.id} className="space-y-3.5 shadow-sm">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="font-heading font-bold text-base text-[#174C3C]">{o.orderNumber}</p>
-                    <p className="text-xs text-[#849087]">
+                    <p className="font-heading font-bold text-base text-[#082B65]">{o.orderNumber}</p>
+                    <p className="text-xs text-[#6F809C]">
                       {o.serviceType} • विधि: {o.washingMethod}
                     </p>
                   </div>
@@ -173,15 +173,15 @@ export function WasherDashboardPage() {
 
                 <ProgressBar value={stepNum} max={4} />
 
-                <div className="bg-[#FAFBF8] p-3.5 rounded-xl border border-[#202923]/8 text-xs space-y-1.5">
-                  <p className="font-semibold text-sm text-[#202923]">ग्राहक: {o.customer.user.name} ({o.customer.user.phone})</p>
-                  <p className="text-[#849087]">{o.address.line1}, {o.address.areaName}</p>
-                  <div className="pt-1.5 border-t border-[#202923]/8 space-y-1">
+                <div className="bg-[#F7FAFE] p-3.5 rounded-xl border border-[#12223D]/8 text-xs space-y-1.5">
+                  <p className="font-semibold text-sm text-[#12223D]">ग्राहक: {o.customer.user.name} ({o.customer.user.phone})</p>
+                  <p className="text-[#6F809C]">{o.address.line1}, {o.address.areaName}</p>
+                  <div className="pt-1.5 border-t border-[#12223D]/8 space-y-1">
                     {o.items.map((item) => (
                       <p key={item.id} className="flex justify-between">
                         <span>{item.garmentNameSnapshot} × {item.quantity}</span>
                         {item.verifiedQuantity !== null && (
-                          <span className="text-[#43A982] font-semibold">सत्यापित ✓</span>
+                          <span className="text-[#0878E8] font-semibold">सत्यापित ✓</span>
                         )}
                       </p>
                     ))}
@@ -189,7 +189,7 @@ export function WasherDashboardPage() {
                 </div>
 
                 {o.status === 'ARRIVED' && (
-                  <div className="space-y-2.5 bg-[#E7F4ED]/50 p-3 rounded-xl">
+                  <div className="space-y-2.5 bg-[#EAF4FF]/50 p-3 rounded-xl">
                     <Input
                       label="ग्राहक से 6 अंकों का OTP पूछें"
                       value={otpInputs[o.id] || ''}
@@ -268,9 +268,9 @@ export function WasherAttendancePage() {
   return (
     <EmployeeHindiLayout roleLabel="वॉशर आंटी" basePath="/washer">
       <div className="space-y-3">
-        <h1 className="font-heading font-bold text-lg text-[#174C3C]">मेरी हाज़िरी</h1>
+        <h1 className="font-heading font-bold text-lg text-[#082B65]">मेरी हाज़िरी</h1>
         {records.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">अभी कोई हाज़िरी रिकॉर्ड नहीं है।</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">अभी कोई हाज़िरी रिकॉर्ड नहीं है।</p></Card>
         ) : (
           records.map((r) => (
             <Card key={r.id} className="flex justify-between text-sm">
@@ -288,8 +288,8 @@ export function WasherProfilePage() {
   return (
     <EmployeeHindiLayout roleLabel="वॉशर आंटी" basePath="/washer">
       <Card className="space-y-2 text-sm">
-        <h1 className="font-heading font-bold text-lg text-[#174C3C]">प्रोफ़ाइल और नियम</h1>
-        <p className="text-[#849087]">ग्राहक के घर पर पहुँचने के बाद OTP और कपड़ों की गिनती अवश्य सत्यापित करें।</p>
+        <h1 className="font-heading font-bold text-lg text-[#082B65]">प्रोफ़ाइल और नियम</h1>
+        <p className="text-[#6F809C]">ग्राहक के घर पर पहुँचने के बाद OTP और कपड़ों की गिनती अवश्य सत्यापित करें।</p>
       </Card>
     </EmployeeHindiLayout>
   );

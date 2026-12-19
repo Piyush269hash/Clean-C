@@ -98,20 +98,20 @@ export function AdminDashboardPage() {
       : 0;
 
   const kpis = [
-    { label: 'Total Orders Today', value: summary.totalOrdersToday, tone: 'text-[#174C3C]' },
-    { label: "Today's Revenue", value: `₹${summary.todaysRevenueInr}`, tone: 'text-[#174C3C]' },
-    { label: 'Completion Rate', value: `${completionRate}%`, tone: 'text-[#43A982]' },
-    { label: 'Instant Iron Today', value: summary.instantIronOrders, tone: 'text-[#174C3C]' },
-    { label: 'Awaiting Assignment', value: summary.awaitingAssignment, tone: summary.awaitingAssignment > 0 ? 'text-amber-600' : 'text-[#174C3C]' },
-    { label: 'Assigned', value: summary.assignedOrders, tone: 'text-[#174C3C]' },
-    { label: 'Ongoing', value: summary.ongoingOrders, tone: 'text-[#43A982]' },
-    { label: 'Completed', value: summary.completedOrders, tone: 'text-[#174C3C]' },
-    { label: 'Incomplete', value: summary.incompleteOrders, tone: summary.incompleteOrders > 0 ? 'text-red-600' : 'text-[#202923]' },
-    { label: 'Cancelled', value: summary.cancelledOrders, tone: 'text-[#849087]' },
-    { label: 'Active Pairs', value: summary.activePairs, tone: 'text-[#174C3C]' },
-    { label: 'Available Staff', value: summary.availableEmployees, tone: 'text-[#43A982]' },
-    { label: 'Pending Refunds', value: summary.pendingRefunds, tone: summary.pendingRefunds > 0 ? 'text-amber-600' : 'text-[#202923]' },
-    { label: 'Delayed (>30m)', value: summary.delayedOrders, tone: summary.delayedOrders > 0 ? 'text-red-600' : 'text-[#202923]' },
+    { label: 'Total Orders Today', value: summary.totalOrdersToday, tone: 'text-[#082B65]' },
+    { label: "Today's Revenue", value: `₹${summary.todaysRevenueInr}`, tone: 'text-[#082B65]' },
+    { label: 'Completion Rate', value: `${completionRate}%`, tone: 'text-[#0878E8]' },
+    { label: 'Instant Iron Today', value: summary.instantIronOrders, tone: 'text-[#082B65]' },
+    { label: 'Awaiting Assignment', value: summary.awaitingAssignment, tone: summary.awaitingAssignment > 0 ? 'text-amber-600' : 'text-[#082B65]' },
+    { label: 'Assigned', value: summary.assignedOrders, tone: 'text-[#082B65]' },
+    { label: 'Ongoing', value: summary.ongoingOrders, tone: 'text-[#0878E8]' },
+    { label: 'Completed', value: summary.completedOrders, tone: 'text-[#082B65]' },
+    { label: 'Incomplete', value: summary.incompleteOrders, tone: summary.incompleteOrders > 0 ? 'text-red-600' : 'text-[#12223D]' },
+    { label: 'Cancelled', value: summary.cancelledOrders, tone: 'text-[#6F809C]' },
+    { label: 'Active Pairs', value: summary.activePairs, tone: 'text-[#082B65]' },
+    { label: 'Available Staff', value: summary.availableEmployees, tone: 'text-[#0878E8]' },
+    { label: 'Pending Refunds', value: summary.pendingRefunds, tone: summary.pendingRefunds > 0 ? 'text-amber-600' : 'text-[#12223D]' },
+    { label: 'Delayed (>30m)', value: summary.delayedOrders, tone: summary.delayedOrders > 0 ? 'text-red-600' : 'text-[#12223D]' },
   ];
 
   const hasAlerts =
@@ -125,10 +125,10 @@ export function AdminDashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-heading text-2xl font-bold text-[#174C3C]">
+            <h1 className="font-heading text-2xl font-bold text-[#082B65]">
               Operations Intelligence &amp; Control
             </h1>
-            <p className="text-sm text-[#849087]">
+            <p className="text-sm text-[#6F809C]">
               Live Jaipur order flow, pair capacity, service mix, and problem queues
             </p>
           </div>
@@ -187,8 +187,8 @@ export function AdminDashboardPage() {
         {/* 14 KPI Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
           {kpis.map((m) => (
-            <Card key={m.label} className="p-3.5 hover:border-[#43A982] transition-colors">
-              <p className="text-[11px] font-medium text-[#849087] leading-tight">{m.label}</p>
+            <Card key={m.label} className="p-3.5 hover:border-[#0878E8] transition-colors">
+              <p className="text-[11px] font-medium text-[#6F809C] leading-tight">{m.label}</p>
               <p className={`font-heading text-xl font-bold mt-1 ${m.tone}`}>{m.value}</p>
             </Card>
           ))}
@@ -199,27 +199,27 @@ export function AdminDashboardPage() {
           {/* 7-Day Bar Chart */}
           <Card className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-base text-[#174C3C] flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-[#43A982]" /> 7-Day Order Trend
+              <h2 className="font-heading font-bold text-base text-[#082B65] flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-[#0878E8]" /> 7-Day Order Trend
               </h2>
-              <span className="text-xs text-[#849087]">Last 7 days</span>
+              <span className="text-xs text-[#6F809C]">Last 7 days</span>
             </div>
             <div className="h-40 flex items-end gap-2 pt-4">
               {summary.last7DaysTrend.map((d) => {
                 const heightPct = Math.max(8, Math.round((d.orders / maxTrendOrders) * 100));
                 return (
                   <div key={d.date} className="flex-1 flex flex-col items-center gap-1.5 group">
-                    <span className="text-[10px] font-semibold text-[#174C3C] opacity-80 group-hover:opacity-100">
+                    <span className="text-[10px] font-semibold text-[#082B65] opacity-80 group-hover:opacity-100">
                       {d.orders}
                     </span>
-                    <div className="w-full bg-[#E7F4ED] rounded-t-lg h-28 flex items-end overflow-hidden">
+                    <div className="w-full bg-[#EAF4FF] rounded-t-lg h-28 flex items-end overflow-hidden">
                       <div
-                        className="w-full bg-[#43A982] group-hover:bg-[#174C3C] transition-all rounded-t-lg"
+                        className="w-full bg-[#0878E8] group-hover:bg-[#082B65] transition-all rounded-t-lg"
                         style={{ height: `${heightPct}%` }}
                         title={`${d.date}: ${d.orders} orders (₹${d.revenueInr})`}
                       />
                     </div>
-                    <span className="text-[10px] text-[#849087]">{d.date.slice(5)}</span>
+                    <span className="text-[10px] text-[#6F809C]">{d.date.slice(5)}</span>
                   </div>
                 );
               })}
@@ -229,8 +229,8 @@ export function AdminDashboardPage() {
           {/* Service Mix Breakdown */}
           <Card className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-base text-[#174C3C] flex items-center gap-2">
-                <Layers className="h-4 w-4 text-[#43A982]" /> Service Mix Today
+              <h2 className="font-heading font-bold text-base text-[#082B65] flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#0878E8]" /> Service Mix Today
               </h2>
               <Badge tone="mint">{summary.totalOrdersToday} total</Badge>
             </div>
@@ -238,17 +238,17 @@ export function AdminDashboardPage() {
               {summary.serviceMix.map((s) => (
                 <div key={s.serviceType} className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="font-semibold text-[#202923]">
+                    <span className="font-semibold text-[#12223D]">
                       {s.serviceType.replaceAll('_', ' ')}
                     </span>
-                    <span className="text-[#849087]">
-                      <strong className="text-[#174C3C]">{s.count}</strong> orders • ₹{s.revenueInr}
+                    <span className="text-[#6F809C]">
+                      <strong className="text-[#082B65]">{s.count}</strong> orders • ₹{s.revenueInr}
                     </span>
                   </div>
                   <ProgressBar
                     value={s.count}
                     max={totalServiceOrders}
-                    color={s.serviceType === 'INSTANT_IRON' ? 'bg-[#174C3C]' : 'bg-[#43A982]'}
+                    color={s.serviceType === 'INSTANT_IRON' ? 'bg-[#082B65]' : 'bg-[#0878E8]'}
                   />
                 </div>
               ))}
@@ -258,31 +258,31 @@ export function AdminDashboardPage() {
           {/* Pair Capacity Utilization */}
           <Card className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-base text-[#174C3C] flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[#43A982]" /> Pair Workload &amp; Capacity
+              <h2 className="font-heading font-bold text-base text-[#082B65] flex items-center gap-2">
+                <Zap className="h-4 w-4 text-[#0878E8]" /> Pair Workload &amp; Capacity
               </h2>
-              <Link to="/admin/pairs" className="text-xs font-semibold text-[#43A982] hover:underline">
+              <Link to="/admin/pairs" className="text-xs font-semibold text-[#0878E8] hover:underline">
                 View All
               </Link>
             </div>
             {summary.pairUtilization.length === 0 ? (
-              <p className="text-sm text-[#849087]">No active pairs for today.</p>
+              <p className="text-sm text-[#6F809C]">No active pairs for today.</p>
             ) : (
               <div className="space-y-3">
                 {summary.pairUtilization.map((p) => (
-                  <div key={p.id} className="p-2.5 rounded-xl bg-[#FAFBF8] border border-[#202923]/8 space-y-1.5">
+                  <div key={p.id} className="p-2.5 rounded-xl bg-[#F7FAFE] border border-[#12223D]/8 space-y-1.5">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="font-bold text-[#174C3C]">{p.name}</span>
+                      <span className="font-bold text-[#082B65]">{p.name}</span>
                       <Badge tone={p.status === 'AVAILABLE' ? 'mint' : 'amber'}>{p.status}</Badge>
                     </div>
-                    <p className="text-[11px] text-[#849087]">
+                    <p className="text-[11px] text-[#6F809C]">
                       {p.driverName} + {p.washerName}
                     </p>
                     <div className="flex items-center gap-2">
                       <div className="flex-1">
                         <ProgressBar value={p.currentLoad} max={p.maxDailyCapacity} />
                       </div>
-                      <span className="text-[11px] font-semibold text-[#202923]">
+                      <span className="text-[11px] font-semibold text-[#12223D]">
                         {p.currentLoad}/{p.maxDailyCapacity}
                       </span>
                     </div>
@@ -296,18 +296,18 @@ export function AdminDashboardPage() {
         {/* Infographics Row 2: Jaipur Area Demand + Live Problem & Assignment Queues */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <Card className="space-y-3">
-            <h2 className="font-heading font-bold text-base text-[#174C3C] flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#43A982]" /> Jaipur Locality Demand Today
+            <h2 className="font-heading font-bold text-base text-[#082B65] flex items-center gap-2">
+              <MapPin className="h-4 w-4 text-[#0878E8]" /> Jaipur Locality Demand Today
             </h2>
             {summary.areaBreakdown.length === 0 ? (
-              <p className="text-sm text-[#849087]">No orders placed today yet.</p>
+              <p className="text-sm text-[#6F809C]">No orders placed today yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {summary.areaBreakdown.map((a) => (
                   <div key={a.areaName} className="space-y-1">
                     <div className="flex justify-between text-xs">
-                      <span className="font-medium text-[#202923]">{a.areaName}</span>
-                      <span className="text-[#849087]">{a.count} orders • ₹{a.revenueInr}</span>
+                      <span className="font-medium text-[#12223D]">{a.areaName}</span>
+                      <span className="text-[#6F809C]">{a.count} orders • ₹{a.revenueInr}</span>
                     </div>
                     <ProgressBar value={a.count} max={Math.max(1, summary.totalOrdersToday)} />
                   </div>
@@ -318,17 +318,17 @@ export function AdminDashboardPage() {
 
           <Card className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-bold text-base text-[#174C3C] flex items-center gap-2">
-                <Clock className="h-4 w-4 text-[#43A982]" /> Live Problem &amp; Assignment Queue
+              <h2 className="font-heading font-bold text-base text-[#082B65] flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[#0878E8]" /> Live Problem &amp; Assignment Queue
               </h2>
-              <Link to="/admin/orders" className="text-xs font-semibold text-[#43A982] hover:underline">
+              <Link to="/admin/orders" className="text-xs font-semibold text-[#0878E8] hover:underline">
                 Open Queue
               </Link>
             </div>
             {summary.actionQueues.awaitingAssignment.length === 0 &&
             summary.actionQueues.openIssues.length === 0 &&
             summary.actionQueues.openComplaints.length === 0 ? (
-              <div className="p-4 rounded-xl bg-[#E7F4ED]/60 text-sm text-[#174C3C]">
+              <div className="p-4 rounded-xl bg-[#EAF4FF]/60 text-sm text-[#082B65]">
                 All clear! No unassigned orders, open complaints, or active emergencies right now.
               </div>
             ) : (
@@ -359,7 +359,7 @@ export function AdminDashboardPage() {
                 {summary.actionQueues.openComplaints.map((c) => (
                   <div
                     key={c.id}
-                    className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAFBF8] border border-[#202923]/10"
+                    className="flex items-center justify-between p-2.5 rounded-xl bg-[#F7FAFE] border border-[#12223D]/10"
                   >
                     <span>
                       <strong>{c.order.orderNumber}</strong> ({c.category}): {c.description}
@@ -373,9 +373,9 @@ export function AdminDashboardPage() {
         </div>
 
         {/* Policy Transparency Footer */}
-        <Card className="flex flex-wrap items-center justify-between gap-3 bg-[#FAFBF8]">
-          <div className="flex items-center gap-2 text-xs text-[#849087]">
-            <IndianRupee className="h-4 w-4 text-[#43A982]" />
+        <Card className="flex flex-wrap items-center justify-between gap-3 bg-[#F7FAFE]">
+          <div className="flex items-center gap-2 text-xs text-[#6F809C]">
+            <IndianRupee className="h-4 w-4 text-[#0878E8]" />
             <span>
               Active Policies: Combo 20% Off (ceil) • ETA &gt;30m Fee ₹150 • Free Booking &gt;20 clothes • Lost Clothes 100% cloth price
             </span>

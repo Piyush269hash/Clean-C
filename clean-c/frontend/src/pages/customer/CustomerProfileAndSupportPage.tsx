@@ -39,7 +39,7 @@ export function CustomerProfilePage() {
   return (
     <CustomerLayout>
       <div className="space-y-5">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">My Profile</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">My Profile</h1>
         {saved && <AlertBanner tone="success" message="Profile updated successfully." />}
         <Card>
           <form onSubmit={handleSave} className="space-y-4">
@@ -53,16 +53,16 @@ export function CustomerProfilePage() {
         <Card className="space-y-3">
           <h2 className="font-heading font-semibold text-base">Notifications</h2>
           {notifications.length === 0 ? (
-            <p className="text-sm text-[#849087]">No notifications yet.</p>
+            <p className="text-sm text-[#6F809C]">No notifications yet.</p>
           ) : (
             <div className="space-y-2">
               {notifications.map((n) => (
-                <div key={n.id} className="p-3 rounded-xl bg-[#FAFBF8] border border-[#202923]/8 text-sm">
+                <div key={n.id} className="p-3 rounded-xl bg-[#F7FAFE] border border-[#12223D]/8 text-sm">
                   <div className="flex justify-between">
                     <span className="font-semibold">{n.title}</span>
                     <Badge tone="mint">{new Date(n.createdAt).toLocaleDateString()}</Badge>
                   </div>
-                  <p className="text-xs text-[#849087] mt-1">{n.message}</p>
+                  <p className="text-xs text-[#6F809C] mt-1">{n.message}</p>
                 </div>
               ))}
             </div>
@@ -86,7 +86,7 @@ export function CustomerSupportPage() {
   return (
     <CustomerLayout>
       <div className="space-y-4">
-        <h1 className="font-heading text-xl font-bold text-[#174C3C]">Support & Complaints</h1>
+        <h1 className="font-heading text-xl font-bold text-[#082B65]">Support & Complaints</h1>
         <AlertBanner
           tone="info"
           message="To report an issue for a specific order, open the order from My Orders and submit a ticket within 6 hours of completion."
@@ -94,7 +94,7 @@ export function CustomerSupportPage() {
         {loading ? (
           <Spinner />
         ) : complaints.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">No support tickets found.</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">No support tickets found.</p></Card>
         ) : (
           <div className="space-y-3">
             {complaints.map((c) => (
@@ -103,8 +103,8 @@ export function CustomerSupportPage() {
                   <span className="font-semibold">{c.order.orderNumber} • {c.category}</span>
                   <Badge tone={c.status === 'RESOLVED' ? 'green' : 'amber'}>{c.status}</Badge>
                 </div>
-                <p className="text-[#849087]">{c.description}</p>
-                {c.adminDecision && <p className="text-xs text-[#174C3C]">Decision: {c.adminDecision}</p>}
+                <p className="text-[#6F809C]">{c.description}</p>
+                {c.adminDecision && <p className="text-xs text-[#082B65]">Decision: {c.adminDecision}</p>}
               </Card>
             ))}
           </div>

@@ -23,10 +23,10 @@ export function EmployeeHindiLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAFBF8] pb-20">
-      <header className="sticky top-0 z-30 bg-[#174C3C] text-white px-4 py-3.5 flex items-center justify-between">
+    <div className="min-h-screen bg-[#F7FAFE] pb-20">
+      <header className="sticky top-0 z-30 bg-[#082B65] text-white px-4 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-xl bg-[#43A982] flex items-center justify-center">
+          <div className="h-8 w-8 rounded-xl bg-[#0878E8] flex items-center justify-center">
             <Sparkles className="h-4 w-4" />
           </div>
           <div>
@@ -47,7 +47,7 @@ export function EmployeeHindiLayout({
 
       <main className="max-w-lg mx-auto px-4 py-5">{children}</main>
 
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#202923]/10 flex justify-around py-2">
+      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#12223D]/10 flex justify-around py-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = location.pathname === item.to;
@@ -56,7 +56,7 @@ export function EmployeeHindiLayout({
               key={item.to}
               to={item.to}
               className={`flex flex-col items-center gap-0.5 px-3 py-1 text-xs font-medium ${
-                active ? 'text-[#174C3C]' : 'text-[#849087]'
+                active ? 'text-[#082B65]' : 'text-[#6F809C]'
               }`}
             >
               <Icon className="h-5 w-5" />

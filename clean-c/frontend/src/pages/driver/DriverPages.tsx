@@ -75,26 +75,26 @@ export function DriverDashboardPage() {
         {/* Quick Top Summary */}
         <div className="grid grid-cols-3 gap-2.5">
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">कुल ऑर्डर</p>
-            <p className="font-heading text-xl font-bold text-[#174C3C]">{data.orders.length}</p>
+            <p className="text-[11px] text-[#6F809C]">कुल ऑर्डर</p>
+            <p className="font-heading text-xl font-bold text-[#082B65]">{data.orders.length}</p>
           </Card>
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">बाकी</p>
+            <p className="text-[11px] text-[#6F809C]">बाकी</p>
             <p className="font-heading text-xl font-bold text-amber-600">{activeCount}</p>
           </Card>
           <Card className="p-3 text-center">
-            <p className="text-[11px] text-[#849087]">पूरे हुए</p>
-            <p className="font-heading text-xl font-bold text-[#43A982]">{completedCount}</p>
+            <p className="text-[11px] text-[#6F809C]">पूरे हुए</p>
+            <p className="font-heading text-xl font-bold text-[#0878E8]">{completedCount}</p>
           </Card>
         </div>
 
-        <Card className="space-y-2 bg-[#E7F4ED]/60 border-[#43A982]/25">
+        <Card className="space-y-2 bg-[#EAF4FF]/60 border-[#0878E8]/25">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-[#174C3C]">आपकी स्थिति</span>
+            <span className="text-sm font-bold text-[#082B65]">आपकी स्थिति</span>
             <Badge tone={data.employee.status === 'AVAILABLE' ? 'green' : 'amber'}>{data.employee.status}</Badge>
           </div>
           {data.pair ? (
-            <p className="text-xs text-[#202923]">
+            <p className="text-xs text-[#12223D]">
               जोड़ी: <strong>{data.pair.name}</strong> • वॉशर आंटी: <strong>{data.pair.washer.user.name}</strong> ({data.pair.washer.user.phone})
             </p>
           ) : (
@@ -102,10 +102,10 @@ export function DriverDashboardPage() {
           )}
         </Card>
 
-        <h2 className="font-heading font-bold text-base text-[#174C3C]">आज के ऑर्डर</h2>
+        <h2 className="font-heading font-bold text-base text-[#082B65]">आज के ऑर्डर</h2>
 
         {data.orders.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">आज कोई ऑर्डर असाइन नहीं है।</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">आज कोई ऑर्डर असाइन नहीं है।</p></Card>
         ) : (
           data.orders.map((o) => {
             const stepNum = o.status === 'ASSIGNED' ? 1 : o.status === 'EN_ROUTE' ? 2 : 3;
@@ -113,23 +113,23 @@ export function DriverDashboardPage() {
               <Card key={o.id} className="space-y-3.5 shadow-sm">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="font-heading font-bold text-base text-[#174C3C]">{o.orderNumber}</p>
-                    <p className="text-xs text-[#849087]">{o.totalGarmentCount} कपड़े • {o.serviceType}</p>
+                    <p className="font-heading font-bold text-base text-[#082B65]">{o.orderNumber}</p>
+                    <p className="text-xs text-[#6F809C]">{o.totalGarmentCount} कपड़े • {o.serviceType}</p>
                   </div>
                   <Badge tone={o.status === 'COMPLETED' ? 'green' : 'mint'}>{o.status}</Badge>
                 </div>
 
                 <ProgressBar value={stepNum} max={3} />
 
-                <div className="text-sm space-y-1 bg-[#FAFBF8] p-3.5 rounded-xl border border-[#202923]/8">
-                  <p className="font-semibold text-[#202923]">ग्राहक: {o.customer.user.name}</p>
-                  <p className="text-xs text-[#849087]">{o.address.line1}, {o.address.areaName} ({o.address.pincode})</p>
+                <div className="text-sm space-y-1 bg-[#F7FAFE] p-3.5 rounded-xl border border-[#12223D]/8">
+                  <p className="font-semibold text-[#12223D]">ग्राहक: {o.customer.user.name}</p>
+                  <p className="text-xs text-[#6F809C]">{o.address.line1}, {o.address.areaName} ({o.address.pincode})</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={`tel:${o.customer.user.phone}`}
-                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#E7F4ED] text-[#174C3C] text-sm font-semibold active:scale-95 transition-transform"
+                    className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#EAF4FF] text-[#082B65] text-sm font-semibold active:scale-95 transition-transform"
                   >
                     <Phone className="h-4 w-4" /> कॉल करें
                   </a>
@@ -138,12 +138,12 @@ export function DriverDashboardPage() {
                       href={o.navigationUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#174C3C] text-white text-sm font-semibold active:scale-95 transition-transform shadow-xs"
+                      className="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#082B65] text-white text-sm font-semibold active:scale-95 transition-transform shadow-xs"
                     >
                       <Navigation className="h-4 w-4" /> रास्ता देखें
                     </a>
                   ) : (
-                    <span className="inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-stone-100 text-[#849087] text-xs">
+                    <span className="inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-stone-100 text-[#6F809C] text-xs">
                       लोकेशन पिन नहीं है
                     </span>
                   )}
@@ -195,9 +195,9 @@ export function DriverAttendancePage() {
   return (
     <EmployeeHindiLayout roleLabel="ड्राइवर भैया" basePath="/driver">
       <div className="space-y-3">
-        <h1 className="font-heading font-bold text-lg text-[#174C3C]">मेरी हाज़िरी</h1>
+        <h1 className="font-heading font-bold text-lg text-[#082B65]">मेरी हाज़िरी</h1>
         {records.length === 0 ? (
-          <Card><p className="text-sm text-[#849087]">अभी कोई हाज़िरी रिकॉर्ड नहीं है।</p></Card>
+          <Card><p className="text-sm text-[#6F809C]">अभी कोई हाज़िरी रिकॉर्ड नहीं है।</p></Card>
         ) : (
           records.map((r) => (
             <Card key={r.id} className="flex justify-between text-sm">
@@ -215,9 +215,9 @@ export function DriverProfilePage() {
   return (
     <EmployeeHindiLayout roleLabel="ड्राइवर भैया" basePath="/driver">
       <Card className="space-y-2 text-sm">
-        <h1 className="font-heading font-bold text-lg text-[#174C3C]">प्रोफ़ाइल और नियम</h1>
-        <p className="text-[#849087]">कार्य समय: सुबह 10:00 बजे – शाम 6:00 बजे (लंच ब्रेक: 12:00 – 1:00 बजे)</p>
-        <p className="text-[#849087]">लोकेशन शेयरिंग केवल ड्यूटी के समय सक्रिय रहती है।</p>
+        <h1 className="font-heading font-bold text-lg text-[#082B65]">प्रोफ़ाइल और नियम</h1>
+        <p className="text-[#6F809C]">कार्य समय: सुबह 10:00 बजे – शाम 6:00 बजे (लंच ब्रेक: 12:00 – 1:00 बजे)</p>
+        <p className="text-[#6F809C]">लोकेशन शेयरिंग केवल ड्यूटी के समय सक्रिय रहती है।</p>
       </Card>
     </EmployeeHindiLayout>
   );

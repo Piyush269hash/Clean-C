@@ -268,7 +268,7 @@ export function BookOrderPage() {
       <div className="space-y-5">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h1 className="font-heading text-xl font-bold text-[#174C3C]">Book Clean C Service</h1>
+            <h1 className="font-heading text-xl font-bold text-[#082B65]">Book Clean C Service</h1>
             <Badge tone="mint">Step {step} of 4</Badge>
           </div>
           <div className="grid grid-cols-4 gap-2">
@@ -285,10 +285,10 @@ export function BookOrderPage() {
                 onClick={() => s.n < step && setStep(s.n as 1 | 2 | 3 | 4)}
                 className={`py-2 px-2 rounded-xl text-xs font-semibold text-center transition-all ${
                   step === s.n
-                    ? 'bg-[#174C3C] text-white shadow-xs'
+                    ? 'bg-[#082B65] text-white shadow-xs'
                     : step > s.n
-                      ? 'bg-[#E7F4ED] text-[#174C3C] cursor-pointer hover:bg-[#43A982]/20'
-                      : 'bg-white border border-[#202923]/10 text-[#849087]'
+                      ? 'bg-[#EAF4FF] text-[#082B65] cursor-pointer hover:bg-[#0878E8]/20'
+                      : 'bg-white border border-[#12223D]/10 text-[#6F809C]'
                 }`}
               >
                 {s.n}. {s.label}
@@ -315,8 +315,8 @@ export function BookOrderPage() {
                   onClick={() => setServiceType(s.id)}
                   className={`p-3.5 rounded-xl border text-left text-sm font-medium cursor-pointer ${
                     serviceType === s.id
-                      ? 'border-[#174C3C] bg-[#E7F4ED] text-[#174C3C]'
-                      : 'border-[#202923]/15 bg-white'
+                      ? 'border-[#082B65] bg-[#EAF4FF] text-[#082B65]'
+                      : 'border-[#12223D]/15 bg-white'
                   }`}
                 >
                   {s.label}
@@ -333,12 +333,12 @@ export function BookOrderPage() {
                     onClick={() => setWashingMethod('MACHINE')}
                     className={`p-3 rounded-xl border text-left text-xs cursor-pointer ${
                       washingMethod === 'MACHINE'
-                        ? 'border-[#174C3C] bg-[#E7F4ED]'
-                        : 'border-[#202923]/15'
+                        ? 'border-[#082B65] bg-[#EAF4FF]'
+                        : 'border-[#12223D]/15'
                     }`}
                   >
                     <p className="font-semibold text-sm">Machine Wash</p>
-                    <p className="text-[#849087] mt-0.5">
+                    <p className="text-[#6F809C] mt-0.5">
                       Uses your washing machine & detergent. Customer provides water & electricity.
                     </p>
                   </button>
@@ -350,14 +350,14 @@ export function BookOrderPage() {
                       !handWashEnabled
                         ? 'opacity-50 cursor-not-allowed bg-stone-50 border-stone-200'
                         : washingMethod === 'HAND'
-                          ? 'border-[#174C3C] bg-[#E7F4ED] cursor-pointer'
-                          : 'border-[#202923]/15 cursor-pointer'
+                          ? 'border-[#082B65] bg-[#EAF4FF] cursor-pointer'
+                          : 'border-[#12223D]/15 cursor-pointer'
                     }`}
                   >
                     <p className="font-semibold text-sm">
                       Hand Wash {!handWashEnabled && '(Pending Admin Price Config)'}
                     </p>
-                    <p className="text-[#849087] mt-0.5">
+                    <p className="text-[#6F809C] mt-0.5">
                       Washer Aunty brings supplies. Enabled once admin sets hand-wash rates.
                     </p>
                   </button>
@@ -388,7 +388,7 @@ export function BookOrderPage() {
               placeholder="Search garment (e.g. Shirt, Jeans, Bedsheet)..."
             />
 
-            <div className="divide-y divide-[#202923]/8">
+            <div className="divide-y divide-[#12223D]/8">
               {filteredGarments.map((g) => {
                 const qty = quantities[g.id] || 0;
                 const priceLabel =
@@ -401,7 +401,7 @@ export function BookOrderPage() {
                   <div key={g.id} className="py-3 flex items-center justify-between gap-2">
                     <div>
                       <p className="font-medium text-sm">{g.name}</p>
-                      <p className="text-xs text-[#849087]">{priceLabel}</p>
+                      <p className="text-xs text-[#6F809C]">{priceLabel}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button
@@ -409,7 +409,7 @@ export function BookOrderPage() {
                         onClick={() =>
                           setQuantities((p) => ({ ...p, [g.id]: Math.max(0, (p[g.id] || 0) - 1) }))
                         }
-                        className="h-9 w-9 rounded-xl border border-[#202923]/15 bg-white hover:bg-stone-50 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+                        className="h-9 w-9 rounded-xl border border-[#12223D]/15 bg-white hover:bg-stone-50 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
                       >
                         <Minus className="h-4 w-4" />
                       </button>
@@ -419,7 +419,7 @@ export function BookOrderPage() {
                         onClick={() =>
                           setQuantities((p) => ({ ...p, [g.id]: (p[g.id] || 0) + 1 }))
                         }
-                        className="h-9 w-9 rounded-xl bg-[#E7F4ED] text-[#174C3C] hover:bg-[#43A982] hover:text-white active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+                        className="h-9 w-9 rounded-xl bg-[#EAF4FF] text-[#082B65] hover:bg-[#0878E8] hover:text-white active:scale-95 transition-all flex items-center justify-center cursor-pointer"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -469,7 +469,7 @@ export function BookOrderPage() {
             </div>
 
             {showNewAddr && (
-              <form onSubmit={handleAddAddress} className="p-4 rounded-xl bg-[#FAFBF8] border border-[#202923]/10 space-y-3">
+              <form onSubmit={handleAddAddress} className="p-4 rounded-xl bg-[#F7FAFE] border border-[#12223D]/10 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Input
                     label="Label"
@@ -510,14 +510,14 @@ export function BookOrderPage() {
                   onClick={() => setAddressId(addr.id)}
                   className={`w-full p-3.5 rounded-xl border text-left text-sm cursor-pointer ${
                     addressId === addr.id
-                      ? 'border-[#174C3C] bg-[#E7F4ED]'
-                      : 'border-[#202923]/15 bg-white'
+                      ? 'border-[#082B65] bg-[#EAF4FF]'
+                      : 'border-[#12223D]/15 bg-white'
                   }`}
                 >
                   <p className="font-semibold">
                     {addr.label} • {addr.areaName} ({addr.pincode})
                   </p>
-                  <p className="text-xs text-[#849087]">{addr.line1}</p>
+                  <p className="text-xs text-[#6F809C]">{addr.line1}</p>
                 </button>
               ))}
             </div>
@@ -541,12 +541,12 @@ export function BookOrderPage() {
                         slot.isBreak || slot.availableCapacity <= 0
                           ? 'opacity-45 cursor-not-allowed bg-stone-50'
                           : scheduledSlotId === slot.id
-                            ? 'border-[#174C3C] bg-[#E7F4ED] cursor-pointer'
-                            : 'border-[#202923]/15 cursor-pointer'
+                            ? 'border-[#082B65] bg-[#EAF4FF] cursor-pointer'
+                            : 'border-[#12223D]/15 cursor-pointer'
                       }`}
                     >
                       <p className="font-medium">{slot.label}</p>
-                      <p className="text-[#849087]">
+                      <p className="text-[#6F809C]">
                         {slot.isBreak ? 'Lunch Break' : `${slot.availableCapacity} slots left`}
                       </p>
                     </button>
@@ -592,28 +592,28 @@ export function BookOrderPage() {
               />
             )}
 
-            <div className="bg-[#FAFBF8] rounded-xl p-4 space-y-2 text-sm">
+            <div className="bg-[#F7FAFE] rounded-xl p-4 space-y-2 text-sm">
               <div className="flex justify-between">
-                <span className="text-[#849087]">Total Clothes</span>
+                <span className="text-[#6F809C]">Total Clothes</span>
                 <span className="font-medium">{breakdown.totalGarmentCount}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#849087]">Service Subtotal</span>
+                <span className="text-[#6F809C]">Service Subtotal</span>
                 <span className="font-medium">₹{breakdown.serviceSubtotalInr + breakdown.comboDiscountInr}</span>
               </div>
               {breakdown.comboDiscountInr > 0 && (
-                <div className="flex justify-between text-[#43A982]">
+                <div className="flex justify-between text-[#0878E8]">
                   <span>Combo 20% Discount</span>
                   <span>-₹{breakdown.comboDiscountInr}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[#849087]">Booking Fee</span>
+                <span className="text-[#6F809C]">Booking Fee</span>
                 <span className="font-medium">
                   {breakdown.bookingFeeWaived ? '₹0 (Waived >20 clothes)' : `₹${breakdown.bookingFeeInr}`}
                 </span>
               </div>
-              <div className="border-t border-[#202923]/10 pt-2 flex justify-between text-base font-bold text-[#174C3C]">
+              <div className="border-t border-[#12223D]/10 pt-2 flex justify-between text-base font-bold text-[#082B65]">
                 <span>Total Payable</span>
                 <span>₹{breakdown.finalAmountInr}</span>
               </div>

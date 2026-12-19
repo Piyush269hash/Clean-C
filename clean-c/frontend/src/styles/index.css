@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --cc-forest: #174C3C;
-  --cc-fresh: #43A982;
-  --cc-mint: #E7F4ED;
-  --cc-warm-white: #FAFBF8;
-  --cc-charcoal: #202923;
-  --cc-grey: #849087;
+  --cc-forest: #082B65;
+  --cc-fresh: #0878E8;
+  --cc-mint: #EAF4FF;
+  --cc-warm-white: #F7FAFE;
+  --cc-charcoal: #12223D;
+  --cc-grey: #6F809C;
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--cc-warm-white);
+  background: linear-gradient(180deg, #f7faff 0%, #ffffff 36%, #f7faff 100%);
   color: var(--cc-charcoal);
+  line-height: 1.5;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--cc-mint);
+  color: var(--cc-forest);
 }

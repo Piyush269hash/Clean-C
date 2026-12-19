@@ -37,11 +37,11 @@ export function AdminOrdersPage() {
     <AdminLayout>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-heading text-xl font-bold text-[#174C3C]">All Orders</h1>
+          <h1 className="font-heading text-xl font-bold text-[#082B65]">All Orders</h1>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-xl border border-[#202923]/15 px-3 py-2 text-sm bg-white"
+            className="rounded-xl border border-[#12223D]/15 px-3 py-2 text-sm bg-white"
           >
             <option value="">All Statuses</option>
             <option value="AWAITING_ASSIGNMENT">Awaiting Assignment</option>
@@ -58,7 +58,7 @@ export function AdminOrdersPage() {
         ) : (
           <Card className="overflow-x-auto p-0">
             <table className="w-full text-sm text-left">
-              <thead className="bg-[#FAFBF8] border-b border-[#202923]/10 text-xs text-[#849087]">
+              <thead className="bg-[#F7FAFE] border-b border-[#12223D]/10 text-xs text-[#6F809C]">
                 <tr>
                   <th className="p-3.5">Order</th>
                   <th className="p-3.5">Customer</th>
@@ -70,18 +70,18 @@ export function AdminOrdersPage() {
                   <th className="p-3.5">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#202923]/8">
+              <tbody className="divide-y divide-[#12223D]/8">
                 {orders.map((o) => (
-                  <tr key={o.id} className="hover:bg-[#FAFBF8]">
+                  <tr key={o.id} className="hover:bg-[#F7FAFE]">
                     <td className="p-3.5 font-medium">{o.orderNumber}</td>
-                    <td className="p-3.5">{o.customer.user.name}<br /><span className="text-xs text-[#849087]">{o.customer.user.phone}</span></td>
+                    <td className="p-3.5">{o.customer.user.name}<br /><span className="text-xs text-[#6F809C]">{o.customer.user.phone}</span></td>
                     <td className="p-3.5 text-xs">{o.serviceType}</td>
                     <td className="p-3.5 text-xs">{o.address.areaName} ({o.address.pincode})</td>
                     <td className="p-3.5 text-xs">{o.pair?.name || 'Unassigned'}</td>
                     <td className="p-3.5"><Badge tone="mint">{o.status}</Badge></td>
                     <td className="p-3.5 font-semibold">₹{o.finalAmountInr}</td>
                     <td className="p-3.5">
-                      <Link to={`/admin/orders/${o.id}`} className="text-[#174C3C] font-medium hover:underline">
+                      <Link to={`/admin/orders/${o.id}`} className="text-[#082B65] font-medium hover:underline">
                         Manage
                       </Link>
                     </td>
@@ -172,8 +172,8 @@ export function AdminOrderDetailPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-heading text-xl font-bold text-[#174C3C]">{order.orderNumber}</h1>
-            <p className="text-sm text-[#849087]">
+            <h1 className="font-heading text-xl font-bold text-[#082B65]">{order.orderNumber}</h1>
+            <p className="text-sm text-[#6F809C]">
               {order.customer.user.name} ({order.customer.user.phone}) • {order.address.line1}, {order.address.areaName}
             </p>
           </div>
@@ -190,7 +190,7 @@ export function AdminOrderDetailPage() {
               <select
                 value={selectedPairId}
                 onChange={(e) => setSelectedPairId(e.target.value)}
-                className="w-full rounded-xl border border-[#202923]/15 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2 text-sm"
               >
                 {pairs.map((p) => (
                   <option key={p.id} value={p.id}>{p.name} ({p.status})</option>
@@ -207,7 +207,7 @@ export function AdminOrderDetailPage() {
               <select
                 value={overrideStatus}
                 onChange={(e) => setOverrideStatus(e.target.value)}
-                className="w-full rounded-xl border border-[#202923]/15 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[#12223D]/15 px-3 py-2 text-sm"
               >
                 <option value="ASSIGNED">ASSIGNED</option>
                 <option value="IN_PROGRESS">IN_PROGRESS</option>
@@ -226,9 +226,9 @@ export function AdminOrderDetailPage() {
           <h2 className="font-heading font-semibold text-base">Status History</h2>
           <div className="space-y-1.5 text-xs">
             {order.statusHistory.map((h) => (
-              <div key={h.id} className="flex justify-between border-b border-[#202923]/6 py-1.5">
+              <div key={h.id} className="flex justify-between border-b border-[#12223D]/6 py-1.5">
                 <span>{h.fromStatus || 'NEW'} → <strong>{h.toStatus}</strong> ({h.reason || '—'})</span>
-                <span className="text-[#849087]">{new Date(h.createdAt).toLocaleString()}</span>
+                <span className="text-[#6F809C]">{new Date(h.createdAt).toLocaleString()}</span>
               </div>
             ))}
           </div>
