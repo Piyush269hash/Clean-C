@@ -25,3 +25,78 @@ h1, h2, h3, h4, .font-heading {
   background: var(--cc-mint);
   color: var(--cc-forest);
 }
+
+
+.clean-c-reference-page {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: #eef7ff;
+}
+
+.clean-c-reference-frame {
+  position: relative;
+  width: min(100%, 1211px);
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.clean-c-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.clean-c-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.clean-c-hotspot:focus-visible {
+  outline: 3px solid #082b65;
+  outline-offset: 4px;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.clean-c-hotspot-book-header { left: 87.4%; top: 2.1%; width: 11.4%; height: 3.5%; }
+.clean-c-hotspot-home { left: 31.0%; top: 2.3%; width: 5.0%; height: 3.2%; }
+.clean-c-hotspot-services { left: 38.0%; top: 2.3%; width: 7.5%; height: 3.2%; }
+.clean-c-hotspot-pricing { left: 47.0%; top: 2.3%; width: 6.0%; height: 3.2%; }
+.clean-c-hotspot-about { left: 54.1%; top: 2.3%; width: 6.8%; height: 3.2%; }
+.clean-c-hotspot-contact { left: 62.2%; top: 2.3%; width: 6.8%; height: 3.2%; }
+.clean-c-hotspot-hero-book { left: 4.0%; top: 30.3%; width: 16.2%; height: 4.6%; }
+.clean-c-hotspot-watch { left: 22.3%; top: 30.3%; width: 17.0%; height: 4.6%; }
+.clean-c-hotspot-pricing-card { left: 52.0%; top: 71.6%; width: 35.0%; height: 14.2%; }
+.clean-c-hotspot-bottom-book { left: 81.0%; top: 91.0%; width: 11.8%; height: 4.4%; }
+
+.clean-c-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.clean-c-anchor-services { top: 38%; }
+.clean-c-anchor-pricing { top: 65%; }
+.clean-c-anchor-about { top: 89%; }
+
+@media (max-width: 640px) {
+  .clean-c-reference-frame {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .clean-c-hotspot:focus-visible {
+    outline-width: 2px;
+    outline-offset: 2px;
+  }
+}
